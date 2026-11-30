@@ -1,5 +1,35 @@
 [
   {
+    "title": "Fundamentals of Software Engineering in the Age of AI",
+    "url": "https://devnexus.com/",
+    "slug": "devnexus-2027-fundamentals-software-engineering-ai",
+    "name": "DevNexus 2027",
+    "startDate": "Mar 29, 2027",
+    "endDate": "Mar 31, 2027",
+    "location": "Atlanta, GA",
+    "description": "AI doesn't replace what you know. It multiplies it. Hand a coding agent to someone who understands design, testing, and how systems fail, and they move faster than ever. Hand it to someone who doesn't, and they produce more code they can't explain, faster than ever. Same tool. Very different results.\n\nThat's what the \"software engineering is dead\" headlines miss. We've heard it before with code generators, low-code, and no-code. Each time, the job changed, the fundamentals stayed, and the people who understood the craft came out ahead.\n\nIn this keynote, Dan Vega and Nate Schutta look at what is really changing in our work and what is just noise. We'll talk about the skills that matter more now, not less: reading code critically, naming and design, testing, and the judgment to know when an answer is wrong. You'll leave knowing where to invest your time, and why the craft is worth more than ever."
+  },
+  {
+    "title": "Hands on Spring AI (Workshop)",
+    "url": "https://devnexus.com/",
+    "slug": "devnexus-2027-hands-on-spring-ai-workshop",
+    "name": "DevNexus 2027",
+    "startDate": "Mar 29, 2027",
+    "endDate": "Mar 31, 2027",
+    "location": "Atlanta, GA",
+    "description": "If you've never used Spring AI, this workshop is for you.\n\nWe'll spend the day working through the features of Spring AI, one at a time. For each one, you'll learn what it does and when to reach for it. Then you'll write a small demo of it yourself. This is very hands-on. You'll be coding for most of the day.\n\nWe'll start with ChatClient, switching between OpenAI, Anthropic, and a local model, prompts, chat memory, and structured output. Then we move into the features real apps are built on: advisors, tool calling, retrieval augmented generation (RAG), MCP, and agents that plan and act on their own.\n\nBy the end of the day, you'll have a folder full of working demos, a clear picture of how the parts of Spring AI fit together, and everything you need to build your first AI app on your own. You should be comfortable with Java and Spring Boot. You don't need any AI experience."
+  },
+  {
+    "title": "Durable, composable and scalable agents with Spring AI 3.0",
+    "url": "https://devnexus.com/",
+    "slug": "devnexus-2027-durable-agents-spring-ai",
+    "name": "DevNexus 2027",
+    "startDate": "Mar 29, 2027",
+    "endDate": "Mar 31, 2027",
+    "location": "Atlanta, GA",
+    "description": "Getting an LLM to call a few tools is the easy part. Running agents in production is harder: a multi-step agent will crash partway through, stop to wait for a human, hand work to other agents and stream tokens to thousands of users at once. Spring AI 3.0 adds a new spring-ai-agent module for these problems, built with the same type safety, extensibility and operational focus as the rest of the Spring portfolio.\n\nThis talk covers what makes agents composable, durable, observable and scalable, from typed graph agents and nested orchestration to crash recovery, human-in-the-loop, pluggable features, and a unified API built for virtual threads.\n\nYou'll leave knowing how to design agentic systems that are reliable, testable and ready for production, and how the new module fits into the Spring AI programming model."
+  },
+  {
     "title": "Context Engineering for Java Developers",
     "url": "https://confoo.ca/en/2027/session/context-engineering-for-java-developers",
     "slug": "confoo-2027-context-engineering-java-developers",
