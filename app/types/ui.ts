@@ -39,7 +39,7 @@ export interface ProjectStory {
   learned?: string
 }
 
-export type ProjectGroup = 'apps' | 'tools' | 'books-and-shows' | 'websites'
+export type ProjectGroup = 'apps' | 'games' | 'tools' | 'books-and-shows' | 'websites'
 
 export interface Project {
   slug: string

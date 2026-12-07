@@ -29,9 +29,32 @@ export const projects: Project[] = [
     status: 'active'
   },
   {
+    slug: 'release-party',
+    title: 'Release Party',
+    group: 'games',
+    icon: 'release-party.png',
+    tagline: 'A party guessing game for people who build tech.',
+    description: 'Phone on your forehead, friends shout clues, and every 60-second round ships as a release. For iPhone, in App Review now.',
+    image: 'release-party.jpg',
+    frame: 'bare',
+    since: '2026',
+    story: {
+      why: 'Meetups and conferences are mixed rooms. Developers, designers, product people, and folks in data and AI. I wanted a party game the whole room could play, with words that land for everyone.',
+      built: 'Hold your iPhone to your forehead with the screen facing out. Your friends shout clues. Tilt down when you get it, and the card is Merged. Tilt up to pass, and it is Rolled back. The countdown runs like a pipeline: Build, Test, Deploy, then Ship it. Every round ends with release notes and a release graph. Seven packs are free. Thirty-one more go deep on one subject each, from Java and Spring to Generative AI. With Unlimited you can make your own pack. No ads, no accounts, and nothing leaves your phone.'
+    },
+    stats: [
+      { label: 'Packs', value: '38' },
+      { label: 'Cards', value: '4,900+' }
+    ],
+    techStack: ['Swift', 'SwiftUI', 'Core Motion', 'StoreKit'],
+    url: 'https://releaseparty.dev',
+    urlLabel: 'Visit the site',
+    status: 'in-progress'
+  },
+  {
     slug: 'elf-hunt',
     title: 'Elf Hunt',
-    group: 'apps',
+    group: 'games',
     icon: 'elf-hunt.png',
     tagline: 'A new house to search every day until Christmas.',
     description: 'A cozy Christmas seek-and-find game my daughter and I made for the whole family, on iPhone and iPad. Live on the App Store now.',
@@ -370,6 +393,7 @@ export const statusLabels: Record<string, string> = {
 
 export const groupLabels: Record<string, string> = {
   apps: 'Apps',
+  games: 'Games',
   tools: 'Developer tools',
   'books-and-shows': 'Books and shows',
   websites: 'Websites'
