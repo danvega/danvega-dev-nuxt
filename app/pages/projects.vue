@@ -13,7 +13,7 @@ useHead({
   ]
 });
 
-const groupOrder: ProjectGroup[] = ['apps', 'tools', 'books-and-shows', 'websites']
+const groupOrder: ProjectGroup[] = ['apps', 'games', 'tools', 'books-and-shows', 'websites']
 const groups = groupOrder.map(key => ({
   key,
   label: groupLabels[key],
