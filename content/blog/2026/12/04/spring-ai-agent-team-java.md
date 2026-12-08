@@ -50,9 +50,7 @@ We'll use the first two in the main build, plus a step with no model at all. The
 
 ## The Example: A Program Committee for VegaCon
 
-If you took my Spring Boot 4 crash course, you know [VegaCon](https://github.com/danvega/vegacon). It's a made-up conference for Java and Spring developers in Cleveland, Ohio. It has a schedule, speakers, and a call for papers (CFP).
-
-<!-- Dan: link the Spring Boot 4 crash course post here once it's published (slug spring-boot-4-crash-course). It's still a draft, so I pointed at the VegaCon repo for now. -->
+If you took my [Spring Boot 4 crash course](/blog/spring-boot-4-crash-course), you know [VegaCon](https://github.com/danvega/vegacon). It's a made-up conference for Java and Spring developers in Cleveland, Ohio. It has a schedule, speakers, and a call for papers (CFP).
 
 Every conference has the same problem with its CFP. Hundreds of talks come in, and each one needs a few reviewers. So let's build a program committee:
 

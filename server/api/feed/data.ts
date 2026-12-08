@@ -1,6 +1,58 @@
 // Auto-generated RSS data - do not edit manually
 export const rssData = [
   {
+    "title": "Build Your First AI Agent Team in Java with Spring AI Agent",
+    "description": "Learn what Spring AI Agent adds to ChatClient by building a team that reviews talks: one typed reviewer, three at once, then a chair in plain Java.",
+    "date": "2026-12-04T09:00:00.000Z",
+    "author": "Dan Vega",
+    "_path": "/blog/spring-ai-agent-team-java",
+    "slug": "spring-ai-agent-team-java",
+    "tags": [
+      "Spring AI",
+      "Java",
+      "AI"
+    ]
+  },
+  {
+    "title": "Stream Source: Streaming in Java with Virtual Threads",
+    "description": "Stream live Wikipedia edits in Spring Boot with Stream Source and virtual threads. A plain while loop, with no WebFlux and no reactive code.",
+    "date": "2026-12-04T09:00:00.000Z",
+    "author": "Dan Vega",
+    "_path": "/blog/stream-source-virtual-threads",
+    "slug": "stream-source-virtual-threads",
+    "tags": [
+      "Java",
+      "Spring Boot",
+      "Spring Boot 4"
+    ]
+  },
+  {
+    "title": "Your AI Chatbot Needs a Bouncer: Block Off-Topic Questions in Spring AI",
+    "description": "Block off-topic questions before they reach your Spring AI chat model. Use a decision model, one yes or no question, and a threshold you choose.",
+    "date": "2026-12-03T09:00:00.000Z",
+    "author": "Dan Vega",
+    "_path": "/blog/spring-ai-block-off-topic-questions",
+    "slug": "spring-ai-block-off-topic-questions",
+    "tags": [
+      "Spring AI",
+      "Spring Boot",
+      "Java"
+    ]
+  },
+  {
+    "title": "Free Spring Boot 4 Crash Course: Build a Real App",
+    "description": "A free Spring Boot 4 crash course on YouTube. In 3 hours 44 minutes you build VegaCon, a real conference app, and learn what's new in Spring Boot 4.",
+    "date": "2026-12-02T09:00:00.000Z",
+    "author": "Dan Vega",
+    "_path": "/blog/spring-boot-4-crash-course",
+    "slug": "spring-boot-4-crash-course",
+    "tags": [
+      "Spring Boot",
+      "Spring Boot 4",
+      "Java"
+    ]
+  },
+  {
     "title": "Wrap 1.0: What It Really Took to Build a Mac App With AI Agents",
     "description": "Wrap 1.0 took 32 days, 498 commits and 79,000 lines of Swift. Here's how it grew from a written brief, and why building it with AI agents was still hard.",
     "date": "2026-11-26T09:00:00.000Z",
@@ -576,53 +628,6 @@ export const rssData = [
     "tags": [
       "AI",
       "ByteSized AI"
-    ]
-  },
-  {
-    "title": "JEP 500: Prepare to Make Final Mean Final in JDK 26",
-    "description": "JDK 26 introduces JEP 500, which warns developers when final fields are mutated through reflection. Here's what this means for your Java code and how to prepare for the future.",
-    "date": "2026-03-20T10:00:00.000Z",
-    "author": "Dan Vega",
-    "_path": "/blog/jdk-26-final-means-final",
-    "slug": "jdk-26-final-means-final",
-    "tags": [
-      "Java"
-    ]
-  },
-  {
-    "title": "AI Is Hurting Developer Learning (And the Research Proves It)",
-    "description": "A randomized study found developers who learned a new library with AI scored 17% lower and weren't faster. What it means for when to use AI and when to struggle.",
-    "date": "2026-03-20T09:00:00.000Z",
-    "author": "Dan Vega",
-    "_path": "/blog/ai-hurting-developer-learning",
-    "slug": "ai-hurting-developer-learning",
-    "tags": [
-      "AI",
-      "ByteSized AI"
-    ]
-  },
-  {
-    "title": "Stop Letting AI Build Horizontally",
-    "description": "AI can scaffold every layer of your app in seconds, and none of it has run together. Use tracer bullets to build thin vertical slices you can verify instead.",
-    "date": "2026-03-18T09:00:00.000Z",
-    "author": "Dan Vega",
-    "_path": "/blog/stop-letting-ai-build-horizontally",
-    "slug": "stop-letting-ai-build-horizontally",
-    "tags": [
-      "AI",
-      "ByteSized AI"
-    ]
-  },
-  {
-    "title": "Building a Spring Initializr Terminal UI with Java",
-    "description": "How I built a terminal user interface for the Spring Initializr using Tambu UI, a new Java TUI framework, and GraalVM native images to streamline my development workflow.",
-    "date": "2026-03-14T10:00:00.000Z",
-    "author": "Dan Vega",
-    "_path": "/blog/spring-initializr-tui",
-    "slug": "spring-initializr-tui",
-    "tags": [
-      "Java",
-      "Spring Boot"
     ]
   }
 ] as const
