@@ -344,9 +344,7 @@ A couple of things to know when you try it:
 
 ## When to Reach for Stream Source
 
-Stream Source is a great fit for any live feed you'd read in a blocking app. Spring AI 3.0 and the MCP Java SDK plan to build on it, and Spring AI Agent already uses it. Beyond AI, think of SSE from another service, prices, scores, logs, or stock tickers. Anywhere you'd write a callback handler today, think about the loop instead.
-
-<!-- Dan: once the Spring AI Agent post or video is live, link it here. -->
+Stream Source is a great fit for any live feed you'd read in a blocking app. Spring AI 3.0 and the MCP Java SDK plan to build on it, and [Spring AI Agent](/blog/spring-ai-agent-team-java) already uses it. Beyond AI, think of SSE from another service, prices, scores, logs, or stock tickers. Anywhere you'd write a callback handler today, think about the loop instead.
 
 It's also worth being clear about when it isn't the right tool:
 
