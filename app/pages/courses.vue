@@ -11,6 +11,17 @@ useHead({
 
 const courses : Course[] = [
   {
+    slug: 'spring-boot-4-crash-course',
+    title: 'Spring Boot 4 Crash Course: Build a Real App',
+    shortTitle: 'Spring Boot 4 Crash Course',
+    description: 'Learn what\'s new in Spring Boot 4 by building VegaCon, a real conference app, from start to finish. 18 modules and 3 hours 44 minutes, from modular starters to virtual threads, API versioning, and observability.',
+    link: 'https://www.youtube.com/watch?v=ABEEqNEGc7w',
+    cover: 'spring-boot-4-crash-course.jpg',
+    topic: 'Spring Boot',
+    platform: 'YouTube',
+    featured: true
+  },
+  {
     slug: 'ai-for-java-developers',
     title: 'AI for Java Developers: Full Course / Workshop on Getting Started with Spring AI',
     shortTitle: 'AI for Java Developers',
@@ -18,8 +29,7 @@ const courses : Course[] = [
     link: 'https://www.youtube.com/watch?v=FzLABAppJfM',
     cover: 'ai_for_java_developers.png',
     topic: 'Spring AI',
-    platform: 'YouTube',
-    featured: true
+    platform: 'YouTube'
   },
   {
     slug: 'graphql-for-java-developers',
