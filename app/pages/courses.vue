@@ -128,10 +128,11 @@ const remainingCourses = courses.filter(course => !course.featured);
         Below you will find a list of courses that I currently have available. I put a lot of effort and passion into each one of my courses and I hope that shows. If you're interested in a topic that I don't have listed here please contact me.</p>
     </header>
 
-    <div class="mt-16 sm:mt-20">
+    <div class="mt-10 sm:mt-14">
       <CoursesFeatured v-if="featuredCourse" :course="featuredCourse" />
 
-      <div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <!-- Extra row gap: the layered cards let Dan's head rise above the frame. -->
+      <div class="mt-20 grid grid-cols-1 gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
         <CoursesCard
           v-for="(course, index) in remainingCourses"
           :key="course.slug"

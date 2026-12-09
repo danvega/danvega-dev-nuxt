@@ -7,20 +7,11 @@ defineProps({
 </script>
 
 <template>
-  <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
-    <!-- Left: Cover Image -->
-    <div>
-      <a :href="course.link" class="block overflow-hidden rounded-lg">
-        <NuxtImg
-          :src="`/images/courses/${course.cover}`"
-          :alt="course.title"
-          width="496"
-          height="279"
-          sizes="sm:100vw lg:496px"
-          loading="eager"
-          fetchpriority="high"
-          class="aspect-video w-full object-cover transition-transform duration-300 hover:scale-105"
-        />
+  <div class="grid grid-cols-1 gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
+    <!-- Left: layered cover. Dan's head rises above the frame, so leave room on top. -->
+    <div class="pt-[9%] lg:pt-[7%]">
+      <a :href="course.link" class="block">
+        <CoursesSpatialThumb :course="course" featured />
       </a>
     </div>
 
