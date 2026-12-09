@@ -200,8 +200,10 @@ onBeforeUnmount(() => {
 
         <div class="sp-layer sp-z3" aria-hidden="true">
           <template v-if="course.slug === 'spring-boot-4-crash-course'">
-            <p class="sb4-title"><span>Spring</span><span class="sb4-line2">Boot 4</span></p>
-            <img class="sb4-leaf" src="/images/logos/spring.svg" alt="" width="108" height="108">
+            <p class="sb4-title">
+              <span class="sb4-line1">Spring<img class="sb4-leaf" src="/images/logos/spring.svg" alt="" width="108" height="108"></span>
+              <span class="sb4-line2">Boot 4</span>
+            </p>
           </template>
 
           <template v-else-if="course.slug === 'ai-for-java-developers'">
@@ -346,13 +348,14 @@ onBeforeUnmount(() => {
   color: #f3ebd3;
   text-shadow: 0 0.4cqw 1.8cqw rgb(0 0 0 / 0.45);
 }
+/* The leaf sits in the line after "Spring", so it can never cover the words,
+   whatever font the browser picks. */
+.sb4-line1 { display: flex; align-items: center; gap: 0.14em; }
 .sb4-line2 { margin-left: 0.95em; }
 .sb4-leaf {
-  position: absolute;
-  left: 79.5%;
-  top: 15%;
-  width: 16.5%;
+  width: 1.05em;
   height: auto;
+  flex: none;
   filter: drop-shadow(0 0.6cqw 1.4cqw rgb(0 0 0 / 0.4));
 }
 
