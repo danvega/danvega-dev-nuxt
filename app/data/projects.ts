@@ -34,7 +34,7 @@ export const projects: Project[] = [
     group: 'games',
     icon: 'release-party.png',
     tagline: 'A party guessing game for people who build tech.',
-    description: 'Phone on your forehead, friends shout clues, and every 60-second round ships as a release. For iPhone, in App Review now.',
+    description: 'Phone on your forehead, friends shout clues, and every 60-second round ships as a release. For iPhone, live on the App Store now.',
     image: 'release-party.jpg',
     frame: 'bare',
     since: '2026',
@@ -47,9 +47,9 @@ export const projects: Project[] = [
       { label: 'Cards', value: '4,900+' }
     ],
     techStack: ['Swift', 'SwiftUI', 'Core Motion', 'StoreKit'],
-    url: 'https://releaseparty.dev',
-    urlLabel: 'Visit the site',
-    status: 'in-progress'
+    url: 'https://apps.apple.com/app/id6843851393',
+    urlLabel: 'Get it on the App Store',
+    status: 'active'
   },
   {
     slug: 'elf-hunt',
