@@ -5,7 +5,7 @@ export const projects: Project[] = [
   {
     slug: 'mcp-rig',
     title: 'MCP Rig',
-    group: 'apps',
+    group: 'tools',
     icon: 'mcp-rig.png',
     tagline: 'One place to secure, manage, and test every MCP server on your Mac.',
     description: 'A free, open source native Mac app that moves plaintext API keys into macOS Keychain, discovers new MCP servers, and tests them in a built-in Playground.',
