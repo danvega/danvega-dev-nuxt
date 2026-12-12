@@ -3,6 +3,32 @@ import type { Project } from '~/types/ui'
 // Draft stories pulled from blog posts and newsletters. Dan should edit these in his own words.
 export const projects: Project[] = [
   {
+    slug: 'mcp-rig',
+    title: 'MCP Rig',
+    group: 'apps',
+    icon: 'mcp-rig.png',
+    tagline: 'One place to secure, manage, and test every MCP server on your Mac.',
+    description: 'A free, open source native Mac app that moves plaintext API keys into macOS Keychain, discovers new MCP servers, and tests them in a built-in Playground.',
+    image: 'mcp-rig.jpg',
+    frame: 'bare',
+    since: '2026',
+    story: {
+      why: 'I use Claude Desktop, Claude Code, Cursor, Codex, and Gemini CLI every day, and every one of them keeps its own MCP config file. Half the time I had no idea which servers were running, how many context tokens they were burning, or that my API keys were sitting in plain text in hidden JSON files.',
+      built: 'A native macOS workbench for the Model Context Protocol. It scans 11 AI clients on your Mac, flags plaintext secrets and moves them into macOS Keychain, lets you browse and install servers from a curated catalog or the official MCP registry, and includes a Playground for testing tools, OAuth 2.1 flows, and raw JSON-RPC traffic. Free and open source under GNU AGPLv3 for individual developers, with Sparkle auto-updates built in.',
+      learned: 'Most developers have no idea how many plaintext tokens are hiding in their AI client configs until they see them in one list. Putting Keychain security and a live Playground in the same native Mac app turns MCP management from guesswork into something you can trust.'
+    },
+    stats: [
+      { label: 'Clients', value: '11' },
+      { label: 'Platform', value: 'macOS' },
+      { label: 'License', value: 'AGPLv3' }
+    ],
+    techStack: ['Swift', 'SwiftUI', 'MCP', 'Keychain', 'Sparkle'],
+    github: 'https://github.com/danvega/mcprig',
+    url: 'https://getmcprig.com',
+    urlLabel: 'Get MCP Rig',
+    status: 'active'
+  },
+  {
     slug: 'clearing',
     title: 'Clearing',
     group: 'apps',
