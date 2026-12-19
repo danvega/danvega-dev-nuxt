@@ -364,6 +364,31 @@ export const projects: Project[] = [
     status: 'active'
   },
   {
+    slug: 'jvm-wire',
+    title: 'JVM Wire',
+    group: 'websites',
+    icon: 'jvm-wire.svg',
+    tagline: 'A live front page for Java, Spring, and AI news.',
+    description: 'JVM Wire groups related stories, tracks new releases, and lets AI assistants search the same news through MCP.',
+    image: 'jvm-wire.jpg',
+    frame: 'browser',
+    frameLabel: 'jvmwire.dev',
+    since: '2026',
+    story: {
+      why: 'When a new version of Spring Boot ships, I want the release notes, the upgrade guide, and a few takes from developers who have tried it. I wanted to find all of that in one place.',
+      built: 'I built a news aggregator with Spring Boot. JVM Wire pulls in posts from project teams and independent developers, groups coverage of the same story, and tracks versions in Release Radar. I also built an MCP server so you can ask your AI assistant what shipped since Friday and get links to the original sources.',
+      learned: 'Two headlines can describe the same release and still be worth reading. Grouping them gives each story one spot on the front page and lets you decide how deep to go.'
+    },
+    stats: [
+      { label: 'Reading themes', value: '3' },
+      { label: 'MCP tools', value: '5' }
+    ],
+    techStack: ['Java', 'Spring Boot', 'Spring AI', 'JTE', 'PostgreSQL'],
+    url: 'https://jvmwire.dev',
+    urlLabel: 'Read JVM Wire',
+    status: 'active'
+  },
+  {
     slug: 'danvega-dev',
     title: 'danvega.dev',
     group: 'websites',
