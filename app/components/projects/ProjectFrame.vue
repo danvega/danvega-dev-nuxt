@@ -10,10 +10,12 @@ const { project, eager = false } = defineProps<{
 <template>
   <!-- Browser and terminal frames stay dark in both themes so screenshots read as real windows -->
   <div
-    v-if="project.frame !== 'bare'"
-    class="overflow-hidden rounded-xl bg-zinc-900 shadow-2xl shadow-zinc-800/10 ring-1 ring-zinc-900/10 dark:shadow-none dark:ring-white/10"
+    class="flex aspect-[16/10] w-full flex-col overflow-hidden rounded-xl bg-zinc-900 shadow-2xl shadow-zinc-800/10 ring-1 ring-zinc-900/10 dark:shadow-none dark:ring-white/10"
   >
-    <div class="flex items-center gap-2 border-b border-white/10 bg-zinc-800 px-4 py-3">
+    <div
+      v-if="project.frame !== 'bare'"
+      class="flex shrink-0 items-center gap-2 border-b border-white/10 bg-zinc-800 px-4 py-1 sm:py-3"
+    >
       <span class="size-3 shrink-0 rounded-full bg-red-500" />
       <span class="size-3 shrink-0 rounded-full bg-yellow-500" />
       <span class="size-3 shrink-0 rounded-full bg-green-500" />
@@ -32,20 +34,7 @@ const { project, eager = false } = defineProps<{
       alt=""
       width="1920"
       sizes="100vw lg:960px"
-      class="aspect-[16/10] w-full object-cover object-left-top"
-      :loading="eager ? 'eager' : 'lazy'"
-    />
-  </div>
-  <div
-    v-else
-    class="overflow-hidden rounded-xl bg-zinc-900 shadow-2xl shadow-zinc-800/10 ring-1 ring-zinc-900/10 dark:shadow-none dark:ring-white/10"
-  >
-    <NuxtImg
-      :src="`/images/projects/${project.image}`"
-      alt=""
-      width="1920"
-      sizes="100vw lg:960px"
-      class="aspect-[16/10] w-full object-cover object-left-top"
+      class="min-h-0 w-full flex-1 object-cover object-left-top"
       :loading="eager ? 'eager' : 'lazy'"
     />
   </div>

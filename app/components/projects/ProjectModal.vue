@@ -38,7 +38,7 @@ const statusDots: Record<string, string> = {
     <div class="fixed inset-0 bg-zinc-950/40 backdrop-blur-sm dark:bg-zinc-950/70" aria-hidden="true" />
 
     <div class="fixed inset-0 overflow-y-auto overscroll-contain">
-      <div class="flex min-h-full items-end justify-center sm:items-center sm:p-6">
+      <div class="flex min-h-full items-start justify-center sm:p-6">
         <DialogPanel
           v-if="project"
           ref="panel"

@@ -106,7 +106,7 @@ function step(offset: number) {
 </script>
 
 <template>
-  <Container class="mt-12 sm:mt-20">
+  <Container class="mt-12 grow sm:mt-20">
     <header>
       <p class="font-mono text-sm text-emerald-700 dark:text-emerald-400">$ ls ~/projects</p>
       <h1 class="mt-3 text-4xl font-bold tracking-tight text-zinc-800 dark:text-zinc-100 sm:text-5xl">
@@ -131,37 +131,48 @@ function step(offset: number) {
     </div>
     <p class="sr-only" role="status">{{ activeFilter.label }}, {{ gallery.length }} projects</p>
 
-    <ul role="list" class="divide-y divide-zinc-200 dark:divide-zinc-800 sm:mt-6 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-9 sm:divide-y-0 lg:grid-cols-3">
-      <li v-for="project in gallery" :key="project.slug">
-        <button
-          type="button"
-          class="group flex w-full items-center gap-4 rounded-xl py-4 text-left focus-visible:outline-offset-4 sm:flex-col sm:items-stretch sm:gap-3 sm:py-0"
-          :style="morphSlug === project.slug && !selected ? { viewTransitionName: 'project-card' } : undefined"
-          @pointerenter="prefetch(project)"
-          @focus="prefetch(project)"
-          @click="show(project.slug)"
-        >
-          <span class="aspect-[6/5] w-1/3 shrink-0 overflow-hidden rounded-xl bg-zinc-100 outline outline-1 -outline-offset-1 outline-black/10 dark:bg-zinc-800 dark:outline-white/10 sm:aspect-[16/10] sm:w-full">
-            <NuxtImg
-              :src="`/images/projects/${project.image}`"
-              alt=""
-              sizes="33vw sm:50vw md:330px lg:33vw xl:330px"
-              loading="lazy"
-              class="size-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105"
-            />
-          </span>
-          <span class="min-w-0 flex-1">
-            <span class="flex items-center justify-between gap-2 text-base font-semibold leading-snug tracking-tight text-zinc-800 group-hover:text-emerald-700 dark:text-zinc-100 dark:group-hover:text-emerald-400 sm:text-lg">
-              {{ project.title }}
-              <ArrowRightIcon class="size-4 shrink-0" aria-hidden="true" />
+    <!-- Share one grid cell so switching filters preserves the tallest gallery's height.
+         Only load screenshots for the visible category. -->
+    <div class="grid items-start sm:mt-6">
+      <ul
+        v-for="filter in filters"
+        :key="filter.key"
+        role="list"
+        :class="{ invisible: filter.key !== activeFilter.key }"
+        class="col-start-1 row-start-1 min-w-0 divide-y divide-zinc-200 dark:divide-zinc-800 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-9 sm:divide-y-0 lg:grid-cols-3"
+      >
+        <li v-for="project in filter.projects" :key="project.slug">
+          <button
+            type="button"
+            class="group flex w-full items-center gap-4 rounded-xl py-4 text-left focus-visible:outline-offset-4 sm:flex-col sm:items-stretch sm:gap-3 sm:py-0"
+            :style="filter.key === activeFilter.key && morphSlug === project.slug && !selected ? { viewTransitionName: 'project-card' } : undefined"
+            @pointerenter="prefetch(project)"
+            @focus="prefetch(project)"
+            @click="show(project.slug)"
+          >
+            <span class="aspect-[6/5] w-1/3 shrink-0 self-start overflow-hidden rounded-xl bg-zinc-100 outline outline-1 -outline-offset-1 outline-black/10 dark:bg-zinc-800 dark:outline-white/10 sm:aspect-[16/10] sm:w-full">
+              <NuxtImg
+                v-if="filter.key === activeFilter.key"
+                :src="`/images/projects/${project.image}`"
+                alt=""
+                sizes="33vw sm:50vw md:330px lg:33vw xl:330px"
+                loading="lazy"
+                class="size-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105"
+              />
             </span>
-            <span class="mt-1 block text-pretty text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-              {{ project.tagline }}
+            <span class="min-w-0 flex-1">
+              <span class="flex items-center justify-between gap-2 text-base font-semibold leading-snug tracking-tight text-zinc-800 group-hover:text-emerald-700 dark:text-zinc-100 dark:group-hover:text-emerald-400 sm:text-lg">
+                {{ project.title }}
+                <ArrowRightIcon class="size-4 shrink-0" aria-hidden="true" />
+              </span>
+              <span class="mt-1 block text-pretty text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                {{ project.tagline }}
+              </span>
             </span>
-          </span>
-        </button>
-      </li>
-    </ul>
+          </button>
+        </li>
+      </ul>
+    </div>
 
     <ProjectsProjectModal
       :project="selected"
