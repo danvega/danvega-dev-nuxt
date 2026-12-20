@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import type { Project, ProjectGroup } from '~/types/ui'
-import { ChevronRightIcon } from '@heroicons/vue/20/solid'
-import { projects, groupLabels, statusLabels } from '~/data/projects'
+import { ArrowRightIcon } from '@heroicons/vue/20/solid'
+import { projects, groupLabels } from '~/data/projects'
 
 useHead({
   title: 'Dan Vega - Projects',
@@ -13,34 +13,36 @@ useHead({
   ]
 });
 
-const groupOrder: ProjectGroup[] = ['apps', 'games', 'tools', 'books-and-shows', 'websites']
-const groups = groupOrder.map(key => ({
-  key,
-  label: groupLabels[key],
-  projects: projects.filter(p => p.group === key)
-}))
-// Modal browsing follows the order the list shows
-const ordered = groups.flatMap(g => g.projects)
-
 const earliest = Math.min(...projects.map(p => Number(p.since)))
-const inProgress = projects.filter(p => p.status === 'in-progress').length
+const pickSlugs = ['wrap', 'beansprout', 'elf-hunt', 'mcp-rig', 'jvm-wire', 'release-party']
+const picks = pickSlugs.map(slug => projects.find(p => p.slug === slug)).filter((p): p is Project => !!p)
+const categories: ProjectGroup[] = ['apps', 'tools', 'games', 'websites', 'books-and-shows']
+const myPicks = { key: 'picks', label: 'My picks', projects: picks }
+const filters = [
+  myPicks,
+  ...categories.map(key => ({
+    key,
+    label: groupLabels[key],
+    projects: projects.filter(p => p.group === key)
+  }))
+]
+const activeFilter = shallowRef(myPicks)
+const gallery = computed(() => activeFilter.value.projects)
 
-const statusDots: Record<string, string> = {
-  active: 'bg-green-500',
-  'in-progress': 'bg-yellow-500',
-  'early-access': 'bg-blue-500',
-  archived: 'bg-zinc-400 dark:bg-zinc-500'
-}
-
-// The open project lives in the URL (?p=slug) so every story has a shareable link.
-// The page is prerendered without a query, so only read it after mount to avoid a hydration mismatch.
+// Shared links can point to projects outside My picks. Show their category when the story closes.
 const selectedSlug = ref<string | null>(null)
-onMounted(() => { selectedSlug.value = new URLSearchParams(window.location.search).get('p') })
+onMounted(() => {
+  const slug = new URLSearchParams(window.location.search).get('p')
+  const filter = filters.find(f => f.projects.some(p => p.slug === slug))
+  if (filter) {
+    activeFilter.value = filter
+    selectedSlug.value = slug
+  }
+})
 
-const selected = computed<Project | null>(() => ordered.find(p => p.slug === selectedSlug.value) ?? null)
-const position = computed(() => (selected.value ? ordered.indexOf(selected.value) + 1 : 0))
+const selected = computed(() => gallery.value.find(p => p.slug === selectedSlug.value) ?? null)
+const position = computed(() => selected.value ? gallery.value.indexOf(selected.value) + 1 : 0)
 
-// The row that morphs into the modal (and back) during a view transition
 const morphSlug = ref<string | null>(null)
 
 function withTransition(update: () => Promise<unknown>) {
@@ -68,7 +70,7 @@ function setProject(slug: string | null) {
   return Promise.resolve()
 }
 
-// Warm the modal's screenshot on hover or focus so it is usually cached by the time the row is clicked.
+// Warm the modal's screenshot on hover or focus so it is usually cached by the time the card is clicked.
 // The options mirror the NuxtImg in ProjectFrame so the browser picks the same srcset candidate.
 const $img = useImage()
 const prefetched = new Set<string>()
@@ -86,11 +88,6 @@ function prefetch(project: Project) {
   image.src = src
 }
 
-function open(project: Project) {
-  morphSlug.value = project.slug
-  withTransition(() => setProject(project.slug))
-}
-
 function close() {
   withTransition(() => setProject(null))
 }
@@ -102,68 +99,74 @@ function show(slug: string) {
 
 function step(offset: number) {
   if (!selected.value) return
-  show(ordered[(ordered.indexOf(selected.value) + offset + ordered.length) % ordered.length].slug)
+  const list = gallery.value
+  const next = list[(position.value - 1 + offset + list.length) % list.length]
+  if (next) show(next.slug)
 }
 </script>
 
 <template>
-  <Container class="mt-16 sm:mt-32">
+  <Container class="mt-12 sm:mt-20">
     <header>
-      <p class="font-mono text-sm text-green-600 dark:text-green-400">$ ls ~/projects</p>
-      <h1 class="mt-4 max-w-[30ch] text-4xl font-bold tracking-tight text-balance text-zinc-800 dark:text-zinc-100 sm:text-5xl">
-        Things I've built, and the stories behind them.
+      <p class="font-mono text-sm text-emerald-700 dark:text-emerald-400">$ ls ~/projects</p>
+      <h1 class="mt-3 text-4xl font-bold tracking-tight text-zinc-800 dark:text-zinc-100 sm:text-5xl">
+        Things I’ve built.
       </h1>
-      <p class="mt-6 max-w-[48ch] text-lg text-pretty text-zinc-600 dark:text-zinc-400">
-        Every project here started with a problem I had. Pick one to read why I built it and what I learned.
-      </p>
-      <p class="mt-6 font-mono text-sm tabular-nums text-zinc-500">
-        {{ projects.length }} projects · building since {{ earliest }} · {{ inProgress }} in progress
+      <p class="mt-3 text-pretty text-base text-zinc-600 dark:text-zinc-400 sm:text-lg">
+        {{ projects.length }} projects since {{ earliest }}. Pick one to see how I built it.
       </p>
     </header>
 
-    <div class="mt-16 space-y-14 sm:mt-20">
-      <section v-for="group in groups" :key="group.key" :aria-labelledby="`group-${group.key}`">
-        <h2 :id="`group-${group.key}`" class="font-mono text-sm uppercase tracking-wide text-zinc-500">
-          {{ group.label }}
-        </h2>
-        <ul role="list" class="mt-4 divide-y divide-zinc-900/5 border-y border-zinc-900/5 dark:divide-white/5 dark:border-white/5">
-          <li v-for="project in group.projects" :key="project.slug">
-            <button
-              type="button"
-              class="group -mx-3 flex w-[calc(100%+1.5rem)] items-center gap-4 rounded-xl p-3 text-left hover:bg-zinc-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 dark:hover:bg-zinc-800/50 sm:-mx-4 sm:w-[calc(100%+2rem)] sm:px-4"
-              :style="morphSlug === project.slug && !selected ? { viewTransitionName: 'project-card' } : undefined"
-              @pointerenter="prefetch(project)"
-              @focus="prefetch(project)"
-              @click="open(project)"
-            >
-              <ProjectsProjectIcon
-                :project="project"
-                :style="morphSlug === project.slug && !selected ? { viewTransitionName: 'project-icon' } : undefined"
-              />
-              <div class="min-w-0 flex-1">
-                <p class="text-base font-semibold text-zinc-800 dark:text-zinc-100">
-                  {{ project.title }}
-                </p>
-                <p class="truncate text-base text-zinc-600 dark:text-zinc-400 sm:text-sm">
-                  {{ project.tagline }}
-                </p>
-              </div>
-              <p class="font-mono text-sm tabular-nums text-zinc-500 max-sm:hidden">{{ project.since }}</p>
-              <p class="flex w-32 items-center gap-2 font-mono text-sm text-zinc-600 dark:text-zinc-400 max-md:hidden">
-                <span class="size-2 shrink-0 rounded-full" :class="statusDots[project.status ?? 'active']" />
-                {{ statusLabels[project.status ?? 'active'] }}
-              </p>
-              <ChevronRightIcon class="size-5 shrink-0 fill-zinc-400 group-hover:fill-zinc-600 dark:group-hover:fill-zinc-300" />
-            </button>
-          </li>
-        </ul>
-      </section>
+    <div role="group" aria-label="Filter projects" class="mt-6 flex flex-wrap gap-x-5 border-b border-zinc-200 dark:border-zinc-700 sm:gap-x-7">
+      <button
+        v-for="filter in filters"
+        :key="filter.key"
+        type="button"
+        :aria-pressed="activeFilter.key === filter.key"
+        class="-mb-px border-b-2 border-transparent py-2.5 text-sm font-medium text-zinc-600 hover:text-zinc-900 aria-pressed:border-emerald-700 aria-pressed:text-emerald-700 dark:text-zinc-400 dark:hover:text-zinc-100 dark:aria-pressed:border-emerald-400 dark:aria-pressed:text-emerald-400"
+        @click="activeFilter = filter"
+      >
+        {{ filter.label }}
+      </button>
     </div>
+    <p class="sr-only" role="status">{{ activeFilter.label }}, {{ gallery.length }} projects</p>
+
+    <ul role="list" class="divide-y divide-zinc-200 dark:divide-zinc-800 sm:mt-6 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-9 sm:divide-y-0 lg:grid-cols-3">
+      <li v-for="project in gallery" :key="project.slug">
+        <button
+          type="button"
+          class="group flex w-full items-center gap-4 rounded-xl py-4 text-left focus-visible:outline-offset-4 sm:flex-col sm:items-stretch sm:gap-3 sm:py-0"
+          :style="morphSlug === project.slug && !selected ? { viewTransitionName: 'project-card' } : undefined"
+          @pointerenter="prefetch(project)"
+          @focus="prefetch(project)"
+          @click="show(project.slug)"
+        >
+          <span class="aspect-[6/5] w-1/3 shrink-0 overflow-hidden rounded-xl bg-zinc-100 outline outline-1 -outline-offset-1 outline-black/10 dark:bg-zinc-800 dark:outline-white/10 sm:aspect-[16/10] sm:w-full">
+            <NuxtImg
+              :src="`/images/projects/${project.image}`"
+              alt=""
+              sizes="33vw sm:50vw md:330px lg:33vw xl:330px"
+              loading="lazy"
+              class="size-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105"
+            />
+          </span>
+          <span class="min-w-0 flex-1">
+            <span class="flex items-center justify-between gap-2 text-base font-semibold leading-snug tracking-tight text-zinc-800 group-hover:text-emerald-700 dark:text-zinc-100 dark:group-hover:text-emerald-400 sm:text-lg">
+              {{ project.title }}
+              <ArrowRightIcon class="size-4 shrink-0" aria-hidden="true" />
+            </span>
+            <span class="mt-1 block text-pretty text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+              {{ project.tagline }}
+            </span>
+          </span>
+        </button>
+      </li>
+    </ul>
 
     <ProjectsProjectModal
       :project="selected"
       :position="position"
-      :total="ordered.length"
+      :total="gallery.length"
       :morph="morphSlug === selected?.slug"
       @close="close"
       @prev="step(-1)"

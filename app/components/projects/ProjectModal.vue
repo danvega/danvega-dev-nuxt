@@ -9,7 +9,7 @@ const { project, position, total, morph = false } = defineProps<{
   project: Project | null
   position: number
   total: number
-  // When true the panel and icon carry view-transition names so the clicked row morphs into them
+  // When true the clicked gallery card morphs into the panel
   morph?: boolean
 }>()
 
@@ -54,7 +54,6 @@ const statusDots: Record<string, string> = {
               <ProjectsProjectIcon
                 :project="project"
                 size="lg"
-                :style="morph ? { viewTransitionName: 'project-icon' } : undefined"
               />
               <div class="min-w-0 flex-1">
                 <DialogTitle as="h2" class="text-2xl font-bold tracking-tight text-balance text-zinc-800 dark:text-zinc-100 sm:text-3xl">
@@ -178,8 +177,7 @@ const statusDots: Record<string, string> = {
   }
 }
 
-::view-transition-group(project-card),
-::view-transition-group(project-icon) {
+::view-transition-group(project-card) {
   animation-duration: 320ms;
   animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
 }
