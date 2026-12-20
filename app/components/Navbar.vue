@@ -13,6 +13,7 @@ const navItems: NavItem[] = [
   {name: "Speaking",link: "/speaking"},
   {name: "Books",link: "/books/fundamentals-of-software-engineering"},
   {name: "Courses",link: "/courses"},
+  {name: "Projects",link: "/projects"},
   {name: "Podcasts",link: "/podcasts"}
 ];
 </script>
@@ -20,7 +21,7 @@ const navItems: NavItem[] = [
 <template>
 
   <ClientOnly>
-    <Popover class="pointer-events-auto md:hidden">
+    <Popover class="pointer-events-auto lg:hidden">
     <PopoverButton class="group flex items-center rounded-full bg-white/90 px-4 py-2 text-sm font-medium text-zinc-800 shadow-lg shadow-zinc-800/5 ring-1 ring-zinc-900/5 backdrop-blur dark:bg-zinc-800/90 dark:text-zinc-200 dark:ring-white/10 dark:hover:ring-white/2">
       Menu
       <svg viewBox="0 0 8 6" aria-hidden="true" class="ml-3 h-auto w-2 stroke-zinc-500 group-hover:stroke-zinc-700 dark:group-hover:stroke-zinc-400">
@@ -82,13 +83,13 @@ const navItems: NavItem[] = [
   </ClientOnly>
 
   <!-- desktop nav -->
-    <nav class="pointer-events-auto hidden md:block">
+    <nav class="pointer-events-auto hidden lg:block">
       <ul class="flex rounded-full bg-white/90 px-3 text-sm font-medium text-zinc-800 shadow-lg shadow-zinc-800/5 ring-1 ring-zinc-900/5 backdrop-blur dark:bg-zinc-800/90 dark:text-zinc-200 dark:ring-white/10">
          <li v-for="nav in navItems" :key="nav.name">
           <NuxtLink
             :href="nav.link"
             active-class="text-blue-500 dark:text-blue-400"
-            class="relative block px-3 py-2 transition hover:text-blue-500 dark:hover:text-blue-400">{{nav.name}}</NuxtLink>
+            class="relative block px-1.5 py-2 xl:px-3 transition hover:text-blue-500 dark:hover:text-blue-400">{{nav.name}}</NuxtLink>
         </li>
       </ul>
     </nav>
