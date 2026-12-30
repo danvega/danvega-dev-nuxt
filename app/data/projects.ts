@@ -222,7 +222,7 @@ export const projects: Project[] = [
     slug: 'fundamentals-of-swe',
     title: 'Fundamentals of Software Engineering',
     group: 'books-and-shows',
-    icon: 'fundamentals-of-swe.jpg',
+    icon: 'fundamentals-of-swe.png',
     tagline: 'An O\'Reilly book that started with a reply to a tweet.',
     description: 'A book for new software engineers about everything beyond just coding, co-written with Nate Schutta.',
     image: 'fundamentals-of-swe.jpg',
@@ -260,11 +260,11 @@ export const projects: Project[] = [
       learned: 'My favorite part is hearing from you. Your questions show us the real problems developers are facing.'
     },
     stats: [
-      { label: 'Episodes', value: '140+' },
+      { label: 'Episodes', value: '130+' },
       { label: 'Live', value: 'Mondays' }
     ],
     techStack: [],
-    url: 'https://www.springofficehours.io',
+    url: 'https://springofficehours.io',
     status: 'active'
   },
   {

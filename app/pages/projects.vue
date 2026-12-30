@@ -150,7 +150,10 @@ function step(offset: number) {
             @focus="prefetch(project)"
             @click="show(project.slug)"
           >
-            <span class="aspect-[6/5] w-1/3 shrink-0 self-start overflow-hidden rounded-xl bg-zinc-100 outline outline-1 -outline-offset-1 outline-black/10 dark:bg-zinc-800 dark:outline-white/10 sm:aspect-[16/10] sm:w-full">
+            <span
+              class="w-1/3 shrink-0 self-start overflow-hidden rounded-xl bg-zinc-100 outline outline-1 -outline-offset-1 outline-black/10 dark:bg-zinc-800 dark:outline-white/10 sm:w-full"
+              :class="project.group === 'books-and-shows' ? 'aspect-[16/10]' : 'aspect-[6/5] sm:aspect-[16/10]'"
+            >
               <NuxtImg
                 v-if="filter.key === activeFilter.key"
                 :src="`/images/projects/${project.image}`"
